@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10px;margin:0;padding:14px;}table{width:100%;border-collapse:collapse;}th{background:#dc3545;color:#fff;padding:6px 8px;font-size:9px;}td{padding:5px 8px;border-bottom:1px solid #e5e7eb;}tr:nth-child(even){background:#f8fafc;}.footer{position:fixed;bottom:0;width:100%;text-align:center;font-size:8px;color:#9ca3af;}</style></head><body>
+@include('reportes.pdf._header',['titulo'=>'RANKING — ALUMNOS CON MÁS INCIDENCIAS','subtitulo'=>'Del '.date('d/m/Y',strtotime($fechaDesde)).' al '.date('d/m/Y',strtotime($fechaHasta))])
+<table><thead><tr><th>Pos.</th><th>Alumno</th><th>Código</th><th>Total</th><th>Graves</th></tr></thead>
+<tbody>@foreach($datos as $i=>$d)<tr><td style="text-align:center;font-weight:bold;">{{ $i+1 }}</td><td>{{ $d['alumno']?->apellidos }}, {{ $d['alumno']?->nombres }}</td><td>{{ $d['alumno']?->codigo_alumno }}</td><td style="text-align:center;font-weight:bold;">{{ $d['total'] }}</td><td style="text-align:center;color:#dc3545;font-weight:bold;">{{ $d['graves'] }}</td></tr>@endforeach</tbody>
+</table>
+<div class="footer">{{ $config->nombre_colegio }} — Pág. <span class="pagenum"></span></div>
+</body></html>
